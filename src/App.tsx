@@ -277,9 +277,10 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col app-shell text-slate-900">
       <TopNav
         onNavigate={setCurrentView}
+        currentView={currentView}
         user={user}
         authLoading={authLoading}
         onSignIn={() => void handleSignIn()}
@@ -358,9 +359,9 @@ function AppContent() {
         )}
       </div>
 
-      <footer className="border-t border-slate-200 bg-white mt-12 print:hidden">
+      <footer className="portal-footer print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <span>Tes Kemampuan Akademik</span>
+          <span>TKA <span className="footer-dot">·</span> Tes Kemampuan Akademik</span>
           <span>© 2026 Ade Setiawan. All rights reserved.</span>
         </div>
       </footer>

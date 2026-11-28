@@ -1,17 +1,7 @@
-import { useState } from 'react';
 import type { User } from 'firebase/auth';
-import {
-  ArrowRight,
-  BarChart3,
-  BookOpen,
-  Building2,
-  CheckCircle2,
-  ClipboardCheck,
-  Clock,
-  Lock,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, BookOpen, Building2, CheckCircle2, ChevronRight, ClipboardCheck, Clock3, GraduationCap, HelpCircle, Laptop, Layers3, LockKeyhole, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import type { AppView } from './TopNav';
+import heroImage from '../assets/images/hero_tka_classroom_1795709686445.jpg';
 
 interface PortalHomeProps {
   user: User | null;
@@ -22,150 +12,39 @@ interface PortalHomeProps {
   onSignIn: () => void;
 }
 
-const HERO_IMAGE_SRC = '/assets/aistudio/logo_tka_853cb761.jpg';
-
-export function PortalHome({
-  user,
-  isAdmin,
-  schoolCount,
-  examCount,
-  onNavigate,
-  onSignIn,
-}: PortalHomeProps) {
-  const [imgFailed, setImgFailed] = useState(false);
-
+export function PortalHome({ user, isAdmin, schoolCount, examCount, onNavigate, onSignIn }: PortalHomeProps) {
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
-      {/* Hero Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        <div className="lg:col-span-7 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl p-6 sm:p-10">
-          <div className="space-y-5">
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.15] text-balance">
-              Tes Kemampuan Akademik
-            </h1>
+    <main className="portal-main">
+      <div className="page-heading">
+        <div><div className="breadcrumb">Portal TKA <ChevronRight size={13} /> <span>Beranda</span></div><h1>Langkah kecil, masa depan besar<span>.</span></h1><p>Selamat datang di portal Tes Kemampuan Akademik. Siap melangkah lebih jauh?</p></div>
+        <span className="year-label"><span /> Tahun Ajaran 2025 / 2026</span>
+      </div>
 
-            <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-              Platform pengerjaan tugas dan evaluasi TKA kelas 6 berbasis Computer Assisted Test (CAT).
-              Dilengkapi pengelolaan kategori sekolah manual oleh admin, grafik pengerjaan, grafik nilai,
-              serta pemeringkatan menurut siswa dan sekolah secara real-time.
-            </p>
-          </div>
-
-          <div className="pt-8 mt-8 border-t border-slate-100 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('student')}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Login Peserta & Ujian CAT
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            {isAdmin ? (
-              <button
-                type="button"
-                onClick={() => onNavigate('admin')}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Buka Dashboard Admin
-              </button>
-            ) : !user ? (
-              <button
-                type="button"
-                onClick={onSignIn}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Masuk Admin
-              </button>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => onNavigate('guide')}
-              className="px-4 py-3 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Baca Panduan CAT
-            </button>
-          </div>
+      <section className="hero-panel">
+        <div className="hero-copy">
+          <span className="hero-eyebrow"><span /> PLATFORM ASESMEN DIGITAL KELAS 6</span>
+          <h2>Kenali potensimu.<br />Raih prestasi <span>terbaikmu.</span></h2>
+          <p>Pengalaman ujian yang lebih mudah, terarah, dan nyaman.<br className="desktop-break" /> Bersiap menghadapi TKA dengan sistem ujian berbasis CAT.</p>
+          <div className="hero-actions"><button className="button button-white" onClick={() => onNavigate('student')}>Mulai Ujian CAT <ArrowRight size={17} /></button><button className="hero-guide" onClick={() => onNavigate('guide')}><BookOpen size={17} /> Panduan Pengerjaan</button></div>
+          <div className="hero-assurance"><ShieldCheck size={15} /> Aman & terintegrasi <span>•</span> Dirancang untuk siswa Indonesia</div>
         </div>
+        <div className="hero-visual"><img src={heroImage} alt="Meja belajar dengan buku matematika dan tablet di ruang kelas" /><div className="image-shade" /><div className="photo-label"><span className="photo-icon"><GraduationCap size={24} /></span><div><strong>Belajar dengan semangat.</strong><span>Kerjakan dengan jujur, raih hasil terbaik.</span></div><span className="sparkle">✧</span></div><div className="image-caption">#JUJUR &nbsp; #GEMBIRA</div></div>
+      </section>
 
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-          <div className="flex-1 min-h-[220px] bg-white flex items-center justify-center p-6 sm:p-8">
-            {!imgFailed ? (
-              <img
-                src={HERO_IMAGE_SRC}
-                alt="Logo TKA #JUJUR,GEMBIRA"
-                onError={() => setImgFailed(true)}
-                className="w-full max-h-[240px] object-contain"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-100 to-blue-50 rounded-xl">
-                <BookOpen className="w-12 h-12 text-blue-800 mb-3" />
-                <p className="font-display font-semibold text-slate-800">Tes Kemampuan Akademik</p>
-              </div>
-            )}
-          </div>
-          <div className="border-t border-slate-100 bg-slate-50/80 px-6 py-5 text-slate-900">
-            <p className="text-xs font-medium text-slate-500">Kesiapan Portal Saat Ini</p>
-            <div className="mt-1 flex items-baseline gap-4 tabular-nums">
-              <span className="text-lg font-bold text-slate-900">{schoolCount} Sekolah Terdaftar</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-sm font-medium text-slate-600">{examCount} Paket TKA Aktif</span>
-            </div>
-          </div>
+      <section className="stat-strip" aria-label="Informasi portal">
+        {[{ icon: Building2, value: schoolCount.toString().padStart(2, '0'), label: 'Sekolah terdaftar', note: 'Terhubung dalam satu portal', color: 'green' }, { icon: Layers3, value: examCount.toString().padStart(2, '0'), label: 'Paket ujian aktif', note: 'Siap untuk dikerjakan', color: 'blue' }, { icon: Laptop, value: 'CAT', label: 'Sistem ujian digital', note: 'Praktis, terarah, dan interaktif', color: 'purple' }, { icon: ShieldCheck, value: 'Terjaga', label: 'Keamanan data', note: 'Privasi peserta jadi prioritas', color: 'orange' }].map(({icon: Icon, value, label, note, color}) => <div className="stat-item" key={label}><span className={'stat-icon ' + color}><Icon size={22} strokeWidth={1.7} /></span><div><div className="stat-title"><strong>{value}</strong><span>{label}</span></div><p>{note}</p></div></div>)}
+      </section>
+
+      <section className="access-section"><div className="section-heading"><div><span className="section-kicker">SATU PORTAL, BERBAGAI KEBUTUHAN</span><h2>Pilih aksesmu</h2><p>Masuk sesuai peranmu untuk memulai aktivitas di portal TKA.</p></div><span className="section-note"><LockKeyhole size={14} /> Akses mudah dan aman</span></div>
+        <div className="access-grid">
+          <article className="access-card student-card"><div className="card-top"><span className="access-icon"><GraduationCap size={25} /></span><span className="role-tag">UNTUK SISWA</span></div><h3>Portal Peserta</h3><p>Sudah siap menguji kemampuanmu? Masuk dan kerjakan paket ujian yang telah disiapkan sekolah.</p><div className="card-checks"><span><CheckCircle2 size={14} /> Tanpa akun Google</span><span><CheckCircle2 size={14} /> Navigasi soal interaktif</span></div><button className="button button-teal" onClick={() => onNavigate('student')}>Masuk sebagai Peserta <ArrowRight size={17} /></button></article>
+          <article className="access-card"><div className="card-top"><span className="access-icon blue"><BarChart3 size={24} /></span><span className="role-tag">UNTUK PENGELOLA</span></div><h3>Dashboard Admin</h3><p>Kelola data sekolah, atur paket ujian, dan pantau perkembangan hasil belajar dalam satu tempat.</p><div className="card-checks"><span><CheckCircle2 size={14} /> Rekap & analitik nilai</span><span><CheckCircle2 size={14} /> Data terpusat</span></div><button className="button button-outline" onClick={() => isAdmin ? onNavigate('admin') : user ? onNavigate('admin') : onSignIn()}>{isAdmin ? 'Buka Dashboard' : 'Masuk sebagai Admin'} <ArrowRight size={17} /></button></article>
+          <article className="access-card"><div className="card-top"><span className="access-icon orange"><BookOpen size={24} /></span><span className="role-tag">MULAI DARI SINI</span></div><h3>Panduan Penggunaan</h3><p>Pertama kali menggunakan portal? Kenali alur ujian dan temukan informasi yang kamu butuhkan.</p><div className="card-checks"><span><CheckCircle2 size={14} /> Langkah demi langkah</span><span><CheckCircle2 size={14} /> Mudah dipahami</span></div><button className="button button-outline" onClick={() => onNavigate('guide')}>Baca Panduan <ArrowUpRight size={18} /></button></article>
         </div>
       </section>
 
-      {/* 4-column Feature Strip */}
-      <section aria-label="Fitur utama sistem" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2.5">
-          <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-800 flex items-center justify-center">
-            <Clock className="w-4 h-4" />
-          </div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
-            Pengerjaan Model CAT
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Navigasi nomor soal interaktif, penanda ragu-ragu, penghitung waktu mundur, serta pengumpulan otomatis saat waktu berakhir.
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2.5">
-          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center">
-            <Building2 className="w-4 h-4" />
-          </div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
-            Input Sekolah Manual
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Admin dapat menambah, mengubah, atau menonaktifkan kategori nama sekolah dan wilayah langsung dari dashboard.
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2.5">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-            <BarChart3 className="w-4 h-4" />
-          </div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
-            Grafik & Pemeringkatan
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Visualisasi grafik pengerjaan, distribusi nilai, dan pemeringkatan yang dipetakan menurut siswa maupun menurut sekolah.
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2.5">
-          <div className="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
-            <Lock className="w-4 h-4" />
-          </div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
-            Rekap Nilai Khusus Admin
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Kunci jawaban dan rekap nilai terlindungi aturan keamanan database sehingga hanya admin terverifikasi yang dapat mengaksesnya.
-          </p>
-        </div>
-      </section>
+      <section className="getting-started"><div className="getting-intro"><span className="section-kicker">MUDAH UNTUK MEMULAI</span><h2>Tiga langkah menuju<br />pengalaman ujianmu.</h2><button onClick={() => onNavigate('guide')}>Lihat panduan lengkap <ArrowRight size={15} /></button></div><div className="steps">{[{title: 'Masuk ke portal', text: 'Isi identitas dan pilih sekolahmu.'}, {title: 'Pilih paket ujian', text: 'Baca petunjuk sebelum memulai.'}, {title: 'Kerjakan dengan percaya diri', text: 'Periksa jawaban, lalu kumpulkan.'}].map((step, index) => <div className="step" key={step.title}><span className="step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></section>
+      <div className="help-banner"><span><HelpCircle size={18} /><strong>Butuh bantuan?</strong> Hubungi guru atau administrator sekolahmu jika mengalami kendala.</span><button onClick={() => onNavigate('guide')}>Pusat panduan <ArrowUpRight size={15} /></button></div>
     </main>
   );
 }
