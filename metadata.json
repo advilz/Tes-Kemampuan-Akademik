@@ -1,0 +1,8 @@
+{
+  "name": "Tes Kemampuan Akademik",
+  "description": "Aplikasi web Tes Kemampuan Akademik (TKA) Kelas 6 SD/MI dengan mode pengerjaan siswa berbasis CAT serta dashboard admin untuk pengelolaan sekolah, grafik pengerjaan, grafik nilai, pemeringkatan, dan rekap nilai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

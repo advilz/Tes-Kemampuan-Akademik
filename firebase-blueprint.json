@@ -1,0 +1,646 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Registered elementary school manually entered by admin for TKA Grade 6 categorization.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Official school name, e.g. SDN 01 Menteng."
+        },
+        "npsn": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "description": "Optional school identification number (NPSN)."
+        },
+        "district": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Sub-district or region name."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the school is selectable by students."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "npsn", "district", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Public TKA Grade 6 CAT exam package supporting single-choice, multi-select checkbox, true/false statements, and matching pairs, with optional images, schedule window, and lock state.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["Matematika", "Bahasa Indonesia", "IPAS", "Simulasi Terpadu"],
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isLocked": {
+          "type": "boolean"
+        },
+        "scheduledStart": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "scheduledEnd": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "questionCount": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "subject", "description", "durationMinutes", "isActive", "isLocked", "scheduledStart", "scheduledEnd", "questionCount", "questions", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamKey": {
+      "title": "ExamKey",
+      "description": "Admin-only answer key mapping (int or structured {kind, values} map) for an exam package.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "array"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["examId", "answers", "updatedBy", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student CAT exam submission without score exposure.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nisn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "answers": {
+          "type": "array"
+        },
+        "answeredCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted"],
+          "maxLength": 20
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["examId", "examTitle", "subject", "studentUid", "studentName", "nisn", "schoolId", "schoolName", "answers", "answeredCount", "totalQuestions", "durationSeconds", "status", "submittedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Admin-only graded score recap for student and school rankings.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nisn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "gradedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "gradedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["submissionId", "examId", "examTitle", "subject", "studentUid", "studentName", "nisn", "schoolId", "schoolName", "score", "correctCount", "totalQuestions", "durationSeconds", "gradedBy", "submittedAt", "gradedAt"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Email-based admin authorization entry managed exclusively by Super Admin.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "name", "isActive", "addedBy", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered student profile managed by admin for participant roster and barcode exam card generation.",
+      "type": "object",
+      "properties": {
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nisn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Laki-Laki", "Perempuan"],
+          "maxLength": 20
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "participantNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "sessionName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "examPassword": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentName", "nisn", "gender", "schoolId", "schoolName", "className", "participantNumber", "roomName", "sessionName", "examPassword", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StudentLogin": {
+      "title": "StudentLogin",
+      "description": "Hashed student CAT login credential keyed by participantNumber for single-doc verification without exposing plaintext passwords.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passwordHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nisn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Laki-Laki", "Perempuan"],
+          "maxLength": 20
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "participantNumber", "passwordHash", "studentName", "nisn", "gender", "schoolId", "schoolName", "isActive", "updatedBy", "updatedAt"]
+    },
+    "ExamSession": {
+      "title": "ExamSession",
+      "description": "Realtime student CAT session telemetry tracking login, in-progress question activity, and completion for admin live monitoring.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nisn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Laki-Laki", "Perempuan"],
+          "maxLength": 20
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["logged_in", "in_progress", "submitted"],
+          "maxLength": 20
+        },
+        "currentQuestion": {
+          "type": "number"
+        },
+        "answeredCount": {
+          "type": "number"
+        },
+        "flaggedCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "remainingSeconds": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "submissionId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "loggedInAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastActivityAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["examId", "examTitle", "subject", "studentUid", "studentName", "nisn", "gender", "schoolId", "schoolName", "status", "currentQuestion", "answeredCount", "flaggedCount", "totalQuestions", "remainingSeconds", "durationSeconds", "submissionId", "loggedInAt", "lastActivityAt"]
+    },
+    "ExamDraft": {
+      "title": "ExamDraft",
+      "description": "PII-free persisted student CAT exam answers, flagged questions, and timer state keyed by deterministic sessionId for seamless recovery on exit or interruption.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "array"
+        },
+        "flagged": {
+          "type": "array"
+        },
+        "currentQuestion": {
+          "type": "number"
+        },
+        "remainingSeconds": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "submitted"],
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["examId", "studentUid", "answers", "flagged", "currentQuestion", "remainingSeconds", "durationSeconds", "status", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Manually managed school categories."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Admin-managed student roster with examPassword for participant cards."
+    },
+    "/studentLogins/{participantNumber}": {
+      "schema": { "$ref": "#/entities/StudentLogin" },
+      "description": "Hashed student login lookup keyed by participantNumber (list restricted to admin)."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "TKA CAT exam packages (with lock/schedule fields, without answer keys)."
+    },
+    "/examKeys/{examId}": {
+      "schema": { "$ref": "#/entities/ExamKey" },
+      "description": "Admin-only answer keys for exams."
+    },
+    "/examSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ExamSession" },
+      "description": "Realtime student CAT session progress (login, active answering, completed) readable only by admins."
+    },
+    "/examDrafts/{sessionId}": {
+      "schema": { "$ref": "#/entities/ExamDraft" },
+      "description": "PII-free student CAT draft state for crash/exit recovery (list restricted to admin)."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Student CAT exam submissions."
+    },
+    "/gradeRecords/{submissionId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Admin-only graded score recaps and ranking records."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": { "$ref": "#/entities/AdminEmail" },
+      "description": "Super-admin-managed email allowlist for additional admins."
+    }
+  }
+}
